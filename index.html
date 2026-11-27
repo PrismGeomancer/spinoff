@@ -590,7 +590,7 @@ body.nofx #toast{transition:opacity .15s;transform:none;opacity:0}body.nofx #toa
 window.SPINOFF_CONFIG = {
   rpc: "https://api.mainnet-beta.solana.com",   // Solana RPC for balances (swap in your own for speed)
   api: "",                      // e.g. "https://api.example.com" -> POST /pitches, /claims, /attach
-  x: "https://x.com/Spinoff_project", telegram: "", repo: "",            // empty = the link is not rendered
+  x: "https://x.com/Spinoff_x", telegram: "", repo: "",            // empty = the link is not rendered
   launchpadUrl: "", launchpadLabel: "Launch it",   // empty URL = no launch button
   tokenCA: "",                  // $SPINOFF contract; empty = no contract line shown
   minParentAgeDays: 30,
@@ -1381,10 +1381,12 @@ function drawCard(cv, p, st){
   x.fillStyle = '#EDEBE6'; x.font = '64px Anton, Impact, sans-serif'; x.fillText(C.pitch.card.top, 70, 84);
   x.fillStyle = '#39FF88'; x.font = '34px VT323, monospace'; x.textAlign = 'right'; x.fillText('CH 01 · ' + C.pitch.chips[3].toUpperCase().slice(0, 0) + C.pitch.pilot, W - 70, 80); x.textAlign = 'left';
   // mark
-  x.save(); x.translate(280, 24); x.scale(.5, .5); x.lineWidth = 8; x.lineCap = x.lineJoin = 'round';
-  x.strokeStyle = '#EDEBE6'; x.stroke(new Path2D('M60 42 L38 16 M60 42 L82 16'));
-  x.strokeStyle = '#19F0FF'; x.beginPath(); x.roundRect(14, 40, 76, 62, 18); x.stroke();
-  x.strokeStyle = '#FF2BD6'; x.beginPath(); x.roundRect(38, 40, 76, 62, 18); x.stroke(); x.restore();
+  x.save(); x.translate(280, 24); x.scale(.5, .5); x.lineCap = x.lineJoin = 'round'; x.fillStyle = 'rgba(0,0,0,0)';
+  x.lineWidth = 7; x.strokeStyle = '#EDEBE6'; x.stroke(new Path2D('M64 28 L46 8 M64 28 L82 8'));
+  x.lineWidth = 8; x.beginPath(); x.roundRect(10, 28, 108, 92, 26); x.fillStyle = '#07080C'; x.fill(); x.stroke();
+  const sp = new Path2D('M84 58 C84 46 44 46 44 62 C44 76 84 70 84 88 C84 104 42 102 42 90'); x.lineWidth = 10;
+  [[-5, '#19F0FF'], [5, '#FF2BD6'], [0, '#EDEBE6']].forEach(([dx, col]) => { x.save(); x.translate(dx, 0); x.strokeStyle = col; x.stroke(sp); x.restore(); });
+  x.restore();
   // body text
   x.fillStyle = '#EDEBE6'; x.font = '92px Anton, Impact, sans-serif';
   let name = p.child.name.toUpperCase(); while(x.measureText(name).width > 900 && name.length > 4) name = name.slice(0, -2);
